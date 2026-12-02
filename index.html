@@ -1,156 +1,596 @@
-
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Elyes CHERFA</title>
-    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!--Montserrat font-->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-<!--
-    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons"> -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link rel="stylesheet" href="styles.css" />
-    <!-- <script src="https://unpkg.com/feather-icons"></script> -->
-    <script src="https://kit.fontawesome.com/a0844274b9.js" crossorigin="anonymous"></script>
-    <!--
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"> -->
-    <meta name="keywords" content="Elyes, CHERFA, Elyes CHERFA, Elyes CHERFA Homepage, Elyes CHERFA Landing page, Elyes CHERFA website, Elyes CHERFA Webpage, Object Constraint Language, OCL, On Investigating Metamodel Inaccurate Structures, Identifying metamodel inaccurate Structures during OCL constraints co-evolution" />
-  </head>
-  <body>
-    <section>
-      <!-- MOBILE NAVIGATION -->
-      <div class="w3-container w3-padding-16 w3-border-bottom w3-hide-medium w3-hide-large">
-        
-        <a href="javascript:void(0)" class="w3-bar-item w3-button w3-right w3-hide-large w3-hide-medium" onclick="toggleNavigation()">&#9776;</a>
-      </div>
-      <div id="mobile-nav" class="w3-bar-block w3-hide w3-hide-large w3-hide-medium w3-sticky">
-        <a href="#about" class="w3-bar-item w3-button w3-center w3-hover-none w3-border-white w3-bottombar w3-hover-border-green w3-hover-text-green" onclick="location.href = './index.html'">ABOUT</a>
-        <a href="#publications" class="w3-bar-item w3-button w3-center w3-hover-none w3-border-white w3-bottombar w3-hover-border-green w3-hover-text-green" onclick="location.href = './publications.html'">PUBLICATIONS</a>
-        <a href="#teaching" class="w3-bar-item w3-button w3-center w3-hover-none w3-border-white w3-bottombar w3-hover-border-green w3-hover-text-green" onclick="location.href = './teaching.html'">TEACHING</a>
-        <a href="#resume" class="w3-bar-item w3-button w3-center w3-hover-none w3-border-white w3-bottombar w3-hover-border-green w3-hover-text-green" onclick="location.href = './resume.html'">RESUME</a>
-        <a href="#projects" class="w3-bar-item w3-button w3-center w3-hover-none w3-border-white w3-bottombar w3-hover-border-green w3-hover-text-green" onclick="location.href = './projects.html'">PROJECTS</a>
-        <a href="#contact" class="w3-bar-item w3-button w3-center w3-hover-none w3-border-white w3-bottombar w3-hover-border-green w3-hover-text-green" onclick="location.href = './contact.html'">CONTACT</a>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elyes Cherfa, PhD | Software Engineer</title>
+  <meta name="description" content="Elyes Cherfa, PhD in software engineering. Software engineer at Sentry Software, member of the team developing MetricsHub, an open-source metrics collector for OpenTelemetry." />
+  <meta name="author" content="Elyes Cherfa" />
+  <meta name="keywords" content="Elyes Cherfa, Elyes CHERFA, MetricsHub, Sentry Software, OpenTelemetry, Java, Software Engineer, Ingénieur de développement, Model-Driven Engineering, OCL, metamodel" />
+  <link rel="canonical" href="https://cherfalyes.github.io/website/" />
+
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="Elyes Cherfa, PhD | Software Engineer" />
+  <meta property="og:description" content="Software engineer at Sentry Software, on the MetricsHub team. PhD in software engineering." />
+  <meta property="og:url" content="https://cherfalyes.github.io/website/" />
+  <meta property="og:image" content="https://cherfalyes.github.io/website/Resources/Image.jpg" />
+  <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f7f8fb" media="(prefers-color-scheme: light)" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d9488'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='28' fill='white'%3EEC%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <script>
+    // Apply saved theme and language before first paint to avoid a flash.
+    (function () {
+      var root = document.documentElement;
+      var theme = null, lang = null;
+      try {
+        theme = localStorage.getItem("theme");
+        lang = localStorage.getItem("lang");
+      } catch (e) {}
+      if (theme === "light" || theme === "dark") root.setAttribute("data-theme", theme);
+      if (lang !== "en" && lang !== "fr") {
+        lang = (navigator.language || "en").toLowerCase().indexOf("fr") === 0 ? "fr" : "en";
+      }
+      root.setAttribute("data-lang", lang);
+      root.setAttribute("lang", lang);
+    })();
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Elyes Cherfa",
+    "honorificSuffix": "PhD",
+    "jobTitle": "Software Engineer",
+    "worksFor": { "@type": "Organization", "name": "Sentry Software" },
+    "url": "https://cherfalyes.github.io/website/",
+    "image": "https://cherfalyes.github.io/website/Resources/Image.jpg",
+    "sameAs": [
+      "https://github.com/Cherfalyes",
+      "https://github.com/CherfaElyes",
+      "https://www.linkedin.com/in/elyes-cherfa/",
+      "https://orcid.org/0000-0003-3014-3056",
+      "https://scholar.google.com/citations?user=_gll1HcAAAAJ",
+      "https://dblp.org/pid/262/0801.html"
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Main">
+      <a class="brand" href="#top" aria-label="Elyes Cherfa">
+        <span class="brand-mark">EC</span>
+        <span class="brand-name">Elyes Cherfa</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about"><span lang="en">About</span><span lang="fr">À propos</span></a></li>
+        <li><a href="#metricshub">MetricsHub</a></li>
+        <li><a href="#experience"><span lang="en">Experience</span><span lang="fr">Parcours</span></a></li>
+        <li><a href="#projects"><span lang="en">Projects</span><span lang="fr">Projets</span></a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#teaching"><span lang="en">Teaching</span><span lang="fr">Enseignement</span></a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <button class="lang-toggle" type="button" title="Français / English">
+        <span lang="en" aria-label="Passer en français">FR</span><span lang="fr" aria-label="Switch to English">EN</span>
+      </button>
+
+      <button class="theme-toggle" type="button" aria-label="Dark mode" title="Dark mode">
+        <i class="fa-solid fa-moon icon-moon" aria-hidden="true"></i>
+        <i class="fa-solid fa-sun icon-sun" aria-hidden="true"></i>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ===================== HERO ===================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>
+            <span lang="en">Software Engineer at Sentry Software</span>
+            <span lang="fr">Ingénieur de développement chez Sentry Software</span>
+          </p>
+          <h1>
+            <span lang="en">Hi, I'm Elyes Cherfa.<br /><span class="grad">Java developer on the MetricsHub team.</span></span>
+            <span lang="fr">Bonjour, je suis Elyes Cherfa.<br /><span class="grad">Développeur Java dans l'équipe MetricsHub.</span></span>
+          </h1>
+          <p class="lead">
+            <span lang="en">PhD in software engineering. Since November 2023, I've been part of the development team at
+              Sentry Software working on <a href="https://metricshub.org" target="_blank" rel="noopener">MetricsHub</a>,
+              an open-source tool that collects metrics from servers, storage and network equipment and sends them to
+              OpenTelemetry.</span>
+            <span lang="fr">Docteur en génie logiciel. Depuis novembre 2023, je fais partie de l'équipe de développement
+              de Sentry Software qui travaille sur <a href="https://metricshub.org" target="_blank" rel="noopener">MetricsHub</a>,
+              un outil open source qui collecte les métriques des serveurs, du stockage et des équipements réseau et les
+              transmet à OpenTelemetry.</span>
+          </p>
+          <div class="cta">
+            <a class="btn btn-primary" href="Resources/CV.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> <span lang="en">Download CV</span><span lang="fr">Télécharger le CV</span></a>
+            <a class="btn btn-ghost" href="#contact"><i class="fa-regular fa-envelope" aria-hidden="true"></i> <span lang="en">Get in touch</span><span lang="fr">Me contacter</span></a>
+          </div>
+          <ul class="socials" aria-label="Profiles">
+            <li><a href="https://github.com/CherfaElyes" target="_blank" rel="noopener" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i><span class="sr-only">GitHub</span></a></li>
+            <li><a href="https://www.linkedin.com/in/elyes-cherfa/" target="_blank" rel="noopener" title="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span class="sr-only">LinkedIn</span></a></li>
+            <li><a href="https://scholar.google.com/citations?user=_gll1HcAAAAJ&amp;hl=en" target="_blank" rel="noopener" title="Google Scholar"><i class="fa-brands fa-google-scholar" aria-hidden="true"></i><span class="sr-only">Google Scholar</span></a></li>
+            <li><a href="https://orcid.org/0000-0003-3014-3056" target="_blank" rel="noopener" title="ORCID"><i class="fa-brands fa-orcid" aria-hidden="true"></i><span class="sr-only">ORCID</span></a></li>
+            <li><a href="https://dblp.org/pid/262/0801.html" target="_blank" rel="noopener" title="DBLP"><span class="txt-icon" aria-hidden="true">dblp</span><span class="sr-only">DBLP</span></a></li>
+            <li><a href="https://www.researchgate.net/profile/Elyes-Cherfa/" target="_blank" rel="noopener" title="ResearchGate"><i class="fa-brands fa-researchgate" aria-hidden="true"></i><span class="sr-only">ResearchGate</span></a></li>
+            <li><a href="https://twitter.com/cherfalyes" target="_blank" rel="noopener" title="X (Twitter)"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i><span class="sr-only">X (Twitter)</span></a></li>
+          </ul>
+        </div>
+
+        <div class="hero-photo">
+          <div class="photo-ring">
+            <img src="Resources/Image.jpg" alt="Elyes Cherfa" width="320" height="320" />
+          </div>
+          <div class="photo-badge">
+            <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+            <span>Metrics &rarr; OpenTelemetry</span>
+          </div>
+        </div>
       </div>
 
-      <!-- SOCIAL SECTION -->
-      <section class="image-section w3-quarter w3-fixed w3-padding-small">
-        <!--IMAGE/AVATAR-->
-        <img src="Resources/Image.jpg" class="w3-circle w3-border w3-border-sand" style="border-width: 3px !important;"/>
-        <!--CV DOWNLOAD BUTTON-->
-        <div class="w3-container w3-padding-16">
-          <a href="Resources/CV.pdf" class="w3-amber w3-hover-amber w3-button w3-round-small w3-hover-deep-orange w3-padding-large" target="_blank" download="CV.pdf">
-            <i data-feather="arrow-down" style="vertical-align: -0.35em;"></i>
-            <span class="w3-margin-left download-text">DOWNLOAD CV</span>
+      <div class="container">
+        <dl class="stats">
+          <div><dt><span lang="en">Since 2023</span><span lang="fr">Depuis 2023</span></dt><dd><span lang="en">at Sentry Software</span><span lang="fr">chez Sentry Software</span></dd></div>
+          <div><dt>140+</dt><dd><span lang="en">merged pull requests on MetricsHub</span><span lang="fr">pull requests fusionnées sur MetricsHub</span></dd></div>
+          <div><dt>8</dt><dd><span lang="en">MetricsHub repositories contributed to</span><span lang="fr">dépôts MetricsHub auxquels j'ai contribué</span></dd></div>
+          <div><dt><span lang="en">PhD</span><span lang="fr">Doctorat</span></dt><dd><span lang="en">in software engineering (2021)</span><span lang="fr">en génie logiciel (2021)</span></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section class="section" id="about">
+      <div class="container narrow">
+        <h2 class="section-title"><span class="num">01</span> <span lang="en">About me</span><span lang="fr">À propos</span></h2>
+        <div lang="en">
+          <p>
+            I'm a software engineer based in Île-de-France. Since <strong>November 2023</strong>, I've been working at
+            <a href="https://www.sentrysoftware.com" target="_blank" rel="noopener">Sentry Software</a> as a member of the
+            team that develops <a href="https://github.com/MetricsHub/metricshub-community" target="_blank" rel="noopener">MetricsHub</a>.
+            MetricsHub collects metrics from servers, storage systems, network devices and applications through many
+            protocols (SNMP, WMI, WinRM, SSH, HTTP&hellip;) and sends them to any monitoring platform compatible with
+            OpenTelemetry.
+          </p>
+          <p>
+            Before that, I did a CIFRE PhD with <strong>Segula Technologies</strong> and the <strong>IRISA</strong> lab
+            (Université Bretagne Sud) on helping designers write OCL constraints on metamodels, supervised by Salah Sadou,
+            Régis Fleurquin, Chouki Tibermacine (LIRMM) and Soraya Kesraoui. I then taught and did research at
+            <a href="https://esir.univ-rennes.fr/" target="_blank" rel="noopener">ESIR</a>, University of Rennes 1, within the
+            <a href="https://www.diverse-team.fr/" target="_blank" rel="noopener">DiverSE</a> team.
+          </p>
+          <p>
+            I enjoy writing solid, well-tested Java code, understanding how systems and protocols really work, and making
+            complex tools simple to use.
+          </p>
+        </div>
+        <div lang="fr">
+          <p>
+            Je suis ingénieur de développement en Île-de-France. Depuis <strong>novembre 2023</strong>, je travaille chez
+            <a href="https://www.sentrysoftware.com" target="_blank" rel="noopener">Sentry Software</a> au sein de l'équipe
+            qui développe <a href="https://github.com/MetricsHub/metricshub-community" target="_blank" rel="noopener">MetricsHub</a>.
+            MetricsHub collecte les métriques des serveurs, systèmes de stockage, équipements réseau et applications via
+            de nombreux protocoles (SNMP, WMI, WinRM, SSH, HTTP&hellip;) et les envoie vers n'importe quelle plateforme de
+            supervision compatible avec OpenTelemetry.
+          </p>
+          <p>
+            Auparavant, j'ai réalisé une thèse CIFRE avec <strong>Segula Technologies</strong> et le laboratoire
+            <strong>IRISA</strong> (Université Bretagne Sud), sur l'aide à l'écriture de contraintes OCL dans les
+            métamodèles, encadrée par Salah Sadou, Régis Fleurquin, Chouki Tibermacine (LIRMM) et Soraya Kesraoui. J'ai
+            ensuite été enseignant-chercheur contractuel à l'<a href="https://esir.univ-rennes.fr/" target="_blank" rel="noopener">ESIR</a>,
+            Université de Rennes 1, dans l'équipe <a href="https://www.diverse-team.fr/" target="_blank" rel="noopener">DiverSE</a>.
+          </p>
+          <p>
+            J'aime écrire du code Java solide et bien testé, comprendre comment fonctionnent réellement les systèmes et les
+            protocoles, et rendre simples à utiliser des outils complexes.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== METRICSHUB ===================== -->
+    <section class="section alt" id="metricshub">
+      <div class="container">
+        <h2 class="section-title"><span class="num">02</span> <span lang="en">My work on MetricsHub</span><span lang="fr">Mon travail sur MetricsHub</span></h2>
+        <p class="section-intro">
+          <span lang="en">Some of my contributions as a member of the MetricsHub development team
+            (<a href="https://github.com/search?q=org%3AMetricsHub+author%3ACherfaElyes+is%3Apr+is%3Amerged&amp;type=pullrequests" target="_blank" rel="noopener">see all my merged pull requests</a>).</span>
+          <span lang="fr">Quelques-unes de mes contributions au sein de l'équipe de développement de MetricsHub
+            (<a href="https://github.com/search?q=org%3AMetricsHub+author%3ACherfaElyes+is%3Apr+is%3Amerged&amp;type=pullrequests" target="_blank" rel="noopener">voir toutes mes pull requests fusionnées</a>).</span>
+        </p>
+
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon"><i class="fa-solid fa-plug" aria-hidden="true"></i></div>
+            <h3><span lang="en">Protocol libraries</span><span lang="fr">Bibliothèques de protocoles</span></h3>
+            <p>
+              <span lang="en">Developed open-source Java clients for WinRM, WBEM and SSH, and added support for HTTP,
+                command-line, WinRM and ping monitoring in MetricsHub.</span>
+              <span lang="fr">Développement de clients Java open source pour WinRM, WBEM et SSH, et ajout de la
+                supervision via HTTP, ligne de commande, WinRM et ping dans MetricsHub.</span>
+            </p>
+            <ul class="tags"><li>Java</li><li>WinRM</li><li>WBEM</li><li>SSH</li><li>HTTP</li></ul>
+          </article>
+
+          <article class="card">
+            <div class="card-icon"><i class="fa-solid fa-robot" aria-hidden="true"></i></div>
+            <h3><span lang="en">AI assistants (MCP)</span><span lang="fr">Assistants IA (MCP)</span></h3>
+            <p>
+              <span lang="en">Built tools that let AI assistants interact with MetricsHub: test the connection to a host,
+                list monitored hosts, get their details or run a remote command.</span>
+              <span lang="fr">Création d'outils permettant aux assistants IA d'interagir avec MetricsHub : tester la
+                connexion à un hôte, lister les hôtes supervisés, consulter leurs détails ou lancer une commande à distance.</span>
+            </p>
+            <ul class="tags"><li>MCP</li><li>Spring Boot</li><li>AI</li></ul>
+          </article>
+
+          <article class="card">
+            <div class="card-icon"><i class="fa-solid fa-window-maximize" aria-hidden="true"></i></div>
+            <h3><span lang="en">Web interface</span><span lang="fr">Interface web</span></h3>
+            <p>
+              <span lang="en">Worked on the MetricsHub web interface, especially the guided forms that let users set up
+                monitoring without editing configuration files by hand.</span>
+              <span lang="fr">Travail sur l'interface web de MetricsHub, notamment les formulaires guidés qui permettent de
+                configurer la supervision sans modifier les fichiers de configuration à la main.</span>
+            </p>
+            <ul class="tags"><li>React</li><li>REST API</li></ul>
+          </article>
+
+          <article class="card">
+            <div class="card-icon"><i class="fa-solid fa-server" aria-hidden="true"></i></div>
+            <h3><span lang="en">Linux &amp; Windows monitoring</span><span lang="fr">Supervision Linux &amp; Windows</span></h3>
+            <p>
+              <span lang="en">Added monitoring of local and remote files and of Windows event logs, and improved the
+                Linux and Windows metrics collected through system commands and WMI.</span>
+              <span lang="fr">Ajout de la supervision des fichiers locaux et distants et des journaux d'événements Windows,
+                et amélioration des métriques Linux et Windows collectées via les commandes système et WMI.</span>
+            </p>
+            <ul class="tags"><li>Linux</li><li>Windows</li><li>Shell</li><li>PowerShell</li><li>WMI</li></ul>
+          </article>
+
+          <article class="card">
+            <div class="card-icon"><i class="fa-solid fa-terminal" aria-hidden="true"></i></div>
+            <h3><span lang="en">Command-line tools</span><span lang="fr">Outils en ligne de commande</span></h3>
+            <p>
+              <span lang="en">Built and documented command-line tools to quickly test each protocol (HTTP, SNMP, IPMI,
+                Windows remote commands&hellip;) against a given host.</span>
+              <span lang="fr">Création et documentation d'outils en ligne de commande pour tester rapidement chaque
+                protocole (HTTP, SNMP, IPMI, commandes Windows à distance&hellip;) sur un hôte donné.</span>
+            </p>
+            <ul class="tags"><li>Java</li><li>CLI</li><li>Documentation</li></ul>
+          </article>
+
+          <article class="card">
+            <div class="card-icon"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></div>
+            <h3><span lang="en">Availability metrics</span><span lang="fr">Métriques de disponibilité</span></h3>
+            <p>
+              <span lang="en">Added metrics showing, for each protocol, whether a monitored host responds and how fast.</span>
+              <span lang="fr">Ajout de métriques indiquant, pour chaque protocole, si un hôte supervisé répond et en combien
+                de temps.</span>
+            </p>
+            <ul class="tags"><li>OpenTelemetry</li><li>Java</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== EXPERIENCE ===================== -->
+    <section class="section" id="experience">
+      <div class="container narrow">
+        <h2 class="section-title"><span class="num">03</span> <span lang="en">Experience</span><span lang="fr">Parcours</span></h2>
+
+        <ol class="timeline">
+          <li class="current">
+            <div class="tl-head">
+              <h3><span lang="en">Software Engineer</span><span lang="fr">Ingénieur de développement</span> <span class="at">@ Sentry Software</span></h3>
+              <span class="tl-date"><span lang="en">Nov 2023 &ndash; Present</span><span lang="fr">nov. 2023 &ndash; aujourd'hui</span></span>
+            </div>
+            <p class="tl-sub"><span lang="en">MetricsHub team</span><span lang="fr">Équipe MetricsHub</span></p>
+            <ul lang="en">
+              <li>Member of the development team of MetricsHub, an open-source metrics collector for OpenTelemetry (Java).</li>
+              <li>Work on protocol libraries, Linux &amp; Windows monitoring, AI assistant integration and the web interface.</li>
+              <li>Take part in code reviews, documentation and releases.</li>
+            </ul>
+            <ul lang="fr">
+              <li>Membre de l'équipe de développement de MetricsHub, collecteur de métriques open source pour OpenTelemetry (Java).</li>
+              <li>Travail sur les bibliothèques de protocoles, la supervision Linux &amp; Windows, l'intégration aux assistants IA et l'interface web.</li>
+              <li>Participation aux revues de code, à la documentation et aux releases.</li>
+            </ul>
+          </li>
+          <li>
+            <div class="tl-head">
+              <h3><span lang="en">Temporary Teacher &amp; Researcher</span><span lang="fr">Enseignant-chercheur contractuel</span> <span class="at">@ <span lang="en">University of Rennes 1</span><span lang="fr">Université de Rennes 1</span></span></h3>
+              <span class="tl-date">2021 &ndash; 2022</span>
+            </div>
+            <p class="tl-sub"><span lang="en">ESIR &middot; DiverSE team, IRISA</span><span lang="fr">ESIR &middot; équipe DiverSE, IRISA</span></p>
+            <ul lang="en">
+              <li>Designed and taught courses ranging from network &amp; IoT security to software architecture.</li>
+              <li>Research on automating the co-evolution of code and metamodels.</li>
+            </ul>
+            <ul lang="fr">
+              <li>Conception et enseignement de cours allant de la sécurité réseau &amp; IoT à l'architecture logicielle.</li>
+              <li>Recherche sur l'automatisation de la co-évolution du code et des métamodèles.</li>
+            </ul>
+          </li>
+          <li>
+            <div class="tl-head">
+              <h3><span lang="en">Temporary Teacher</span><span lang="fr">Enseignant vacataire</span> <span class="at">@ <span lang="en">University of Montpellier</span><span lang="fr">Université de Montpellier</span></span></h3>
+              <span class="tl-date"><span lang="en">Dec 2021</span><span lang="fr">déc. 2021</span></span>
+            </div>
+            <ul lang="en"><li>Course on Software Engineering &amp; Artificial Intelligence.</li></ul>
+            <ul lang="fr"><li>Cours de génie logiciel &amp; intelligence artificielle.</li></ul>
+          </li>
+          <li>
+            <div class="tl-head">
+              <h3><span lang="en">R&amp;D Engineer &amp; PhD Student</span><span lang="fr">Ingénieur R&amp;D &amp; doctorant</span> <span class="at">@ Segula Technologies</span></h3>
+              <span class="tl-date"><span lang="en">Nov 2017 &ndash; Dec 2021</span><span lang="fr">nov. 2017 &ndash; déc. 2021</span></span>
+            </div>
+            <p class="tl-sub"><span lang="en">CIFRE PhD &middot; Lorient</span><span lang="fr">Thèse CIFRE &middot; Lorient</span></p>
+            <ul lang="en">
+              <li>Built prototype tools that help designers write precise metamodels and OCL constraints.</li>
+              <li>Published at international conferences (MODELS, ACM SAC).</li>
+            </ul>
+            <ul lang="fr">
+              <li>Réalisation de prototypes d'outils aidant les concepteurs à écrire des métamodèles et contraintes OCL précis.</li>
+              <li>Publications dans des conférences internationales (MODELS, ACM SAC).</li>
+            </ul>
+          </li>
+          <li>
+            <div class="tl-head">
+              <h3><span lang="en">Temporary Teacher</span><span lang="fr">Enseignant vacataire</span> <span class="at">@ Université Bretagne Sud</span></h3>
+              <span class="tl-date">2018 &ndash; 2020</span>
+            </div>
+            <ul lang="en"><li>Tutorials on introduction to computer systems and Python programming.</li></ul>
+            <ul lang="fr"><li>TD d'introduction aux systèmes informatiques et à la programmation Python.</li></ul>
+          </li>
+          <li>
+            <div class="tl-head">
+              <h3><span lang="en">Master's Intern</span><span lang="fr">Stagiaire de master</span> <span class="at">@ IRISA &amp; Segula Technologies</span></h3>
+              <span class="tl-date"><span lang="en">May &ndash; Oct 2017</span><span lang="fr">mai &ndash; oct. 2017</span></span>
+            </div>
+            <ul lang="en"><li>Automatic inference of OCL constraints from valid and invalid model examples, using genetic algorithms.</li></ul>
+            <ul lang="fr"><li>Inférence automatique de contraintes OCL à partir d'exemples de modèles valides et invalides, par algorithmes génétiques.</li></ul>
+          </li>
+        </ol>
+
+        <h3 class="sub-title"><span lang="en">Education</span><span lang="fr">Formation</span></h3>
+        <ul class="edu">
+          <li><span><strong><span lang="en">PhD in Software Engineering</span><span lang="fr">Doctorat en génie logiciel</span></strong>, Université Bretagne Sud</span> <span class="tl-date">2017 &ndash; 2021</span></li>
+          <li><span><strong><span lang="en">Master's in Software Engineering</span><span lang="fr">Master en génie logiciel</span></strong>, <span lang="en">University of Blida, Algeria</span><span lang="fr">Université de Blida, Algérie</span></span> <span class="tl-date">2015 &ndash; 2017</span></li>
+          <li><span><strong><span lang="en">Bachelor's in Software Engineering</span><span lang="fr">Licence en génie logiciel</span></strong>, <span lang="en">University of Blida, Algeria</span><span lang="fr">Université de Blida, Algérie</span></span> <span class="tl-date">2012 &ndash; 2015</span></li>
+          <li><span><strong>Cisco CCNA 2</strong>, INSFP Blida</span> <span class="tl-date">2015</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== SKILLS ===================== -->
+    <section class="section alt" id="skills">
+      <div class="container">
+        <h2 class="section-title"><span class="num">04</span> <span lang="en">Skills</span><span lang="fr">Compétences</span></h2>
+        <div class="skills">
+          <div class="skill-group">
+            <h3><span lang="en">Programming</span><span lang="fr">Programmation</span></h3>
+            <ul class="tags"><li>Java</li><li>JavaScript</li><li>SQL</li><li>Python</li><li>Shell / PowerShell</li></ul>
+          </div>
+          <div class="skill-group">
+            <h3>Frameworks</h3>
+            <ul class="tags"><li>Spring Boot</li><li>React</li><li>Angular</li><li>JUnit / Mockito</li><li>Hibernate / JPA</li></ul>
+          </div>
+          <div class="skill-group">
+            <h3><span lang="en">Monitoring &amp; protocols</span><span lang="fr">Supervision &amp; protocoles</span></h3>
+            <ul class="tags"><li>OpenTelemetry</li><li>SNMP</li><li>WMI / WinRM</li><li>SSH</li><li>IPMI</li><li>HTTP / REST</li></ul>
+          </div>
+          <div class="skill-group">
+            <h3><span lang="en">Tools</span><span lang="fr">Outils</span></h3>
+            <ul class="tags"><li>Maven</li><li>Git &amp; GitHub Actions</li><li>Docker</li><li>SonarQube</li></ul>
+          </div>
+          <div class="skill-group">
+            <h3><span lang="en">Modeling (research)</span><span lang="fr">Modélisation (recherche)</span></h3>
+            <ul class="tags"><li>MDE</li><li>EMF / Ecore</li><li>OCL</li><li>UML</li></ul>
+          </div>
+          <div class="skill-group">
+            <h3><span lang="en">Languages</span><span lang="fr">Langues</span></h3>
+            <ul class="tags">
+              <li><span lang="en">Arabic (native)</span><span lang="fr">Arabe (maternelle)</span></li>
+              <li><span lang="en">French (bilingual)</span><span lang="fr">Français (bilingue)</span></li>
+              <li><span lang="en">English (professional)</span><span lang="fr">Anglais (professionnel)</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROJECTS ===================== -->
+    <section class="section" id="projects">
+      <div class="container">
+        <h2 class="section-title"><span class="num">05</span> <span lang="en">Earlier projects</span><span lang="fr">Projets antérieurs</span></h2>
+
+        <div class="cards">
+          <article class="card">
+            <p class="card-meta">2017 &ndash; 2021 &middot; Segula Technologies</p>
+            <h3><span lang="en">Precise metamodeling assistant</span><span lang="fr">Assistant à la métamodélisation précise</span></h3>
+            <p>
+              <span lang="en">Prototype tools that detect imprecise structures in metamodels and help designers write the
+                OCL constraints they need.</span>
+              <span lang="fr">Prototypes d'outils qui détectent les structures imprécises dans les métamodèles et aident les
+                concepteurs à écrire les contraintes OCL nécessaires.</span>
+            </p>
+            <ul class="tags"><li>Java</li><li>Prolog</li><li>EMF</li></ul>
+          </article>
+
+          <article class="card">
+            <p class="card-meta"><span lang="en">2017 &middot; Master's internship</span><span lang="fr">2017 &middot; Stage de master</span></p>
+            <h3><span lang="en">OCL constraint inference</span><span lang="fr">Inférence de contraintes OCL</span></h3>
+            <p>
+              <span lang="en">Automatically infers OCL constraints from a metamodel and examples of valid and invalid models,
+                using genetic algorithms.</span>
+              <span lang="fr">Inférence automatique de contraintes OCL à partir d'un métamodèle et d'exemples de modèles
+                valides et invalides, par algorithmes génétiques.</span>
+            </p>
+            <ul class="tags"><li>Java</li><li><span lang="en">Genetic algorithms</span><span lang="fr">Algorithmes génétiques</span></li></ul>
+          </article>
+
+          <article class="card">
+            <p class="card-meta"><span lang="en">2015 &ndash; 2016 &middot; University of Blida</span><span lang="fr">2015 &ndash; 2016 &middot; Université de Blida</span></p>
+            <h3><span lang="en">Student projects</span><span lang="fr">Projets universitaires</span></h3>
+            <p>
+              <span lang="en">A 3D video game built with Unity, an Eight Queens puzzle solver using A*, and a care-management
+                system for the university medical center.</span>
+              <span lang="fr">Un jeu vidéo 3D réalisé avec Unity, un solveur du problème des huit reines avec A*, et un
+                système de gestion des soins pour le centre médical de l'université.</span>
+            </p>
+            <ul class="tags"><li>Unity</li><li>C#</li><li>Java</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PUBLICATIONS ===================== -->
+    <section class="section alt" id="publications">
+      <div class="container narrow">
+        <h2 class="section-title"><span class="num">06</span> Publications</h2>
+
+        <ul class="pubs">
+          <li>
+            <span class="pub-year">2021</span>
+            <div>
+              <h3><a href="https://www.theses.fr/2021LORIS612" target="_blank" rel="noopener"><span lang="en">OCL Constraints Specification Assistance on Metamodels</span><span lang="fr">Assistance à la spécification de contraintes OCL dans les métamodèles</span></a></h3>
+              <p class="pub-authors">
+                <span lang="en">PhD thesis, Université Bretagne Sud. Supervised by Salah Sadou, Régis Fleurquin and Chouki Tibermacine. Defended on December 15, 2021 in Lorient.</span>
+                <span lang="fr">Thèse de doctorat, Université Bretagne Sud, sous la direction de Salah Sadou, Régis Fleurquin et Chouki Tibermacine. Soutenue le 15 décembre 2021 à Lorient.</span>
+              </p>
+              <p class="pub-links"><a href="https://theses.hal.science/tel-03920118" target="_blank" rel="noopener"><i class="fa-regular fa-file-pdf" aria-hidden="true"></i> PDF</a></p>
+            </div>
+          </li>
+          <li>
+            <span class="pub-year">2021</span>
+            <div>
+              <h3><a href="https://hal.archives-ouvertes.fr/lirmm-03521022v1" target="_blank" rel="noopener">Identifying Metamodel Inaccurate Structures During Metamodel/Constraint Co-Evolution</a></h3>
+              <p class="pub-authors"><strong>E. Cherfa</strong>, S. Mesli-Kesraoui, C. Tibermacine, S. Sadou, R. Fleurquin. <em>ACM/IEEE 24th International Conference on Model Driven Engineering Languages and Systems (MODELS)</em>, pp. 24&ndash;34.</p>
+              <p class="pub-links"><a href="https://hal.archives-ouvertes.fr/lirmm-03521022v1" target="_blank" rel="noopener"><i class="fa-regular fa-file-pdf" aria-hidden="true"></i> PDF</a></p>
+            </div>
+          </li>
+          <li>
+            <span class="pub-year">2020</span>
+            <div>
+              <h3><a href="https://hal.archives-ouvertes.fr/lirmm-03290255v1" target="_blank" rel="noopener">On Investigating Metamodel Inaccurate Structures</a></h3>
+              <p class="pub-authors"><strong>E. Cherfa</strong>, S. Kesraoui, C. Tibermacine, R. Fleurquin, S. Sadou. <em>35th Annual ACM Symposium on Applied Computing (SAC)</em>, pp. 1642&ndash;1649.</p>
+              <p class="pub-links"><a href="https://hal.archives-ouvertes.fr/lirmm-03290255v1" target="_blank" rel="noopener"><i class="fa-regular fa-file-pdf" aria-hidden="true"></i> PDF</a></p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== TEACHING ===================== -->
+    <section class="section" id="teaching">
+      <div class="container">
+        <h2 class="section-title"><span class="num">07</span> <span lang="en">Teaching</span><span lang="fr">Enseignement</span></h2>
+        <p class="section-intro"><span lang="en">Courses I designed or taught between 2018 and 2022.</span><span lang="fr">Cours que j'ai conçus ou enseignés entre 2018 et 2022.</span></p>
+
+        <div class="teach-grid">
+          <div class="teach-col">
+            <h3><span lang="en">ESIR &middot; University of Rennes 1</span><span lang="fr">ESIR &middot; Université de Rennes 1</span></h3>
+            <ul>
+              <li><strong><span lang="en">Network Security &amp; IoT</span><span lang="fr">Sécurité réseaux &amp; Internet des objets</span></strong> <span>Java, Android</span></li>
+              <li><strong><span lang="en">Synchronization &amp; Parallel Programming</span><span lang="fr">Synchronisation &amp; programmation parallèle</span></strong> <span>Java, JUnit</span></li>
+              <li><strong><span lang="en">Modern Software Industrialization</span><span lang="fr">Industrialisation du développement logiciel</span></strong> <span>Maven, Git, SonarQube, GitLab CI</span></li>
+              <li><strong><span lang="en">Software Architecture</span><span lang="fr">Architecture logicielle</span></strong> <span>Quarkus, Docker</span></li>
+              <li><strong><span lang="en">Networks &amp; IoT</span><span lang="fr">Réseau &amp; IoT</span></strong> <span>Node.js, React</span></li>
+              <li><strong><span lang="en">Databases</span><span lang="fr">Bases de données</span></strong> <span>SQL, MySQL, SQLite</span></li>
+              <li><strong><span lang="en">Programming Project</span><span lang="fr">Projet de programmation</span></strong> <span>Java</span></li>
+              <li><strong><span lang="en">Software Engineering for apprentices</span><span lang="fr">Génie logiciel pour apprentis</span></strong> <span>Python, Git, JUnit</span></li>
+            </ul>
+          </div>
+          <div class="teach-col">
+            <h3><span lang="en">University of Montpellier</span><span lang="fr">Université de Montpellier</span></h3>
+            <ul>
+              <li><strong><span lang="en">Software Engineering &amp; AI</span><span lang="fr">Génie logiciel &amp; intelligence artificielle</span></strong> <span>OCL, Prolog</span></li>
+            </ul>
+            <h3>Université Bretagne Sud &middot; Vannes</h3>
+            <ul>
+              <li><strong><span lang="en">Introduction to Computer Systems</span><span lang="fr">Introduction aux systèmes informatiques</span></strong> <span>Shell, SSH</span></li>
+              <li><strong><span lang="en">Introduction to Python Programming</span><span lang="fr">Introduction à la programmation Python</span></strong> <span>Python</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== BEYOND CODE ===================== -->
+    <section class="section alt" id="interests">
+      <div class="container narrow">
+        <h2 class="section-title"><span class="num">08</span> <span lang="en">Beyond code</span><span lang="fr">En dehors du code</span></h2>
+        <ul class="interests">
+          <li><i class="fa-solid fa-microchip" aria-hidden="true"></i>
+            <span><span lang="en"><strong>Electronics</strong>: I love designing and building my own electronics projects.</span><span lang="fr"><strong>Électronique</strong> : j'adore concevoir et réaliser moi-même mes montages électroniques.</span></span></li>
+          <li><i class="fa-solid fa-basketball" aria-hidden="true"></i>
+            <span><span lang="en"><strong>Basketball</strong>: three years with Trèfle Basketball Blida (T3B).</span><span lang="fr"><strong>Basket-ball</strong> : trois ans au Trèfle Basketball Blida (T3B).</span></span></li>
+          <li><i class="fa-solid fa-gamepad" aria-hidden="true"></i>
+            <span><span lang="en"><strong>E-sport</strong>: especially FPS games.</span><span lang="fr"><strong>E-sport</strong> : surtout les jeux de tir (FPS).</span></span></li>
+          <li><i class="fa-solid fa-seedling" aria-hidden="true"></i>
+            <span><span lang="en"><strong>Environment</strong>: reforestation and plogging campaigns with Association Belle-Vue, Bouarfa.</span><span lang="fr"><strong>Environnement</strong> : campagnes de reboisement et de plogging avec l'Association Belle-Vue de Bouarfa.</span></span></li>
+          <li><i class="fa-solid fa-earth-africa" aria-hidden="true"></i>
+            <span><span lang="en"><strong>AIESEC</strong>: international internships for young people around the UN Sustainable Development Goals.</span><span lang="fr"><strong>AIESEC</strong> : stages internationaux pour les jeunes autour des Objectifs de développement durable de l'ONU.</span></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section class="section" id="contact">
+      <div class="container narrow contact">
+        <h2 class="section-title"><span class="num">09</span> Contact</h2>
+        <p class="section-intro"><span lang="en">The best way to reach me is by email or on LinkedIn.</span><span lang="fr">Le plus simple pour me joindre : par email ou sur LinkedIn.</span></p>
+        <div class="contact-cards">
+          <a class="contact-card js-email" href="#contact" data-user="cherfalyes" data-domain="gmail.com">
+            <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+            <span class="label">Email</span>
+            <span class="value js-email-text">cherfalyes [at] gmail [dot] com</span>
+          </a>
+          <a class="contact-card" href="https://www.linkedin.com/in/elyes-cherfa/" target="_blank" rel="noopener">
+            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+            <span class="label">LinkedIn</span>
+            <span class="value">in/elyes-cherfa</span>
+          </a>
+          <a class="contact-card" href="https://github.com/CherfaElyes" target="_blank" rel="noopener">
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+            <span class="label">GitHub</span>
+            <span class="value">@CherfaElyes</span>
           </a>
         </div>
-        
-        <section>
-          <div class="icon-bar">
-            <a href="https://github.com/Cherfalyes"><i class="fa-brands fa-github-square fa-3x icons"></i></a>
-            <p style="color:white">github</p>
-          </div>
-          <div>  
-            <a href="https://orcid.org/0000-0003-3014-3056"><i class="fa-brands fa-orcid fa-3x icons"></i></a>
-            <p style="color:white">ORCID</p>
-          </div>
-          <div>
-            <a href="https://www.linkedin.com/in/elyes-cherfa/"><i class="fa-brands fa-linkedin fa-3x icons"></i></a>
-            <p style="color:white">LinkedIn</p>
-          </div>
-          <div>  
-            <a href="https://scholar.google.com/citations?user=_gll1HcAAAAJ&hl=fr&oi=ao"><i class="fa-brands fa-google fa-3x icons"></i></a>
-            <p style="color:white">Google Scholar</p>
-          </div>
-          <div>
-            <a href="https://twitter.com/cherfalyes"><i class="fa-brands fa-twitter fa-3x icons"></i></a>
-            <p style="color:white">Twitter</p>
-          </div>
-          <div>
-            <a href="https://dblp.org/pid/262/0801.html"><i class="fa-solid fa-book-bookmark fa-3x icons"></i></a>
-            <p style="color:white">DBLP</p>
-          </div>
-          <div>
-            <a href="https://www.researchgate.net/profile/Elyes-Cherfa/"><i class="fa-brands fa-researchgate fa-3x icons"></i></a>
-            <p style="color:white">ResearchGate</p>
-          </div>
-
-        </section>  
-        
-      </section>
-
-      <!--CV CONTENT SECTION-->
-      <section class="w3-threequarter w3-padding-large w3-right">
-        <!--DESKTOP NAVIGATION-->
-        <div class="w3-container w3-padding-large w3-border-bottom w3-hide-small">
-          <a href="#contact" class="w3-bar-item w3-button w3-hover-none w3-border-white w3-bottombar w3-hover-border-green w3-hover-text-green w3-right w3-hide-small" style="border-width: 2px !important;" onclick="location.href = './contact.html'">CONTACT</a>
-          <a href="#resume" class="w3-bar-item w3-button w3-hover-none w3-border-white w3-bottombar w3-hover-border-green w3-hover-text-green w3-right w3-hide-small" style="border-width: 2px !important;" onclick="location.href = './resume.html'">RESUME</a>
-          <a href="#projects" class="w3-bar-item w3-button w3-hover-none w3-border-white w3-bottombar w3-hover-border-green w3-hover-text-green w3-right w3-hide-small" style="border-width: 2px !important;" onclick="location.href = './projects.html'">PROJECTS</a>
-          <a href="#teaching" class="w3-bar-item w3-button w3-hover-none w3-border-white w3-bottombar w3-hover-border-green w3-hover-text-green w3-right w3-hide-small" style="border-width: 2px !important;" onclick="location.href = './teaching.html'">TEACHING</a>
-          <a href="#publications" class="w3-bar-item w3-button w3-hover-none w3-border-white w3-bottombar w3-hover-border-green w3-hover-text-green w3-right w3-hide-small" style="border-width: 2px !important;" onclick="location.href = './publications.html'">PUBLICATIONS</a>
-          <a href="#about" class="w3-bar-item w3-button w3-hover-none w3-border-white w3-bottombar w3-hover-border-green w3-hover-text-green w3-right w3-hide-small" style="border-width: 2px !important;" onclick="location.href = './index.html'">ABOUT</a>
-        </div>
-        <div class="content-container w3-margin-top-2">
-          <!--HOME SECTION-->
-          <div id="home" class="home w3-container w3-margin-top-4 w3-cursive">
-            <!--<p style="font-style: italic; font-size:x-large;">"The mind is the limit. When you face your struggles, you overcome them."</p>-->
-            <h1>Dr Elyes CHERFA</h2>
-            <!--<h2>Community manager</h3>-->
-            <p></p>
-          </div>
-
-          <!--ABOUT SECTION-->
-          <div id="about" class="w3-container w3-margin-top-20-percent w3-cursive w3-large">
-            <h2 class="w3-border-bottom w3-border-amber" style="border-width: 3px !important;">About Me</h2>
-            <p>
-              I'm Elyes CHERFA, a PhD in software engineering. I'm currently searching for a Software Engineer full time job in Paris & Île-de-France.
-            </p>
-            <p class="w3-margin-top-2"> 
-              In 2021/2022, I have worked as a temporary teacher and researcher at <a href="https://esir.univ-rennes1.fr/" target="_blank">ESIR</a> school (Ecole Supérieure d'Ingénieur de Rennes), <a href="https://www.univ-rennes1.fr/" target="_blank">University of Rennes 1</a>. I was attached to the  <a href="https://www.diverse-team.fr/" target="_blank">Diverse</a> team from <a href="https://www.irisa.fr/en" target="_blank">IRISA</a> lab.
-            </p>
-            <p class="PHD"> 
-              During my PHD, I worked on assisting the specification OCL constraints in a metamodel level, 
-              by empirically studying existing metamodels and their OCL constraints. This work was done with 
-              <a href="https://www-archware.irisa.fr/fr/members/salah-sadou/">Salah Sadou</a> and <a href="https://www-archware.irisa.fr/fr/members/regis-fleurquin/">Régis Fleurquin</a> from UBS (Univeristy South Brittany) in Vannes, <a href="https://www.lirmm.fr/~tibermacin/">Chouki Tibermacine</a> from LIRMM, 
-              Univeristy of Montpellier & CNRS, and Soraya Kesraoui from Segula Technologies. The thesis was done and financed by 
-              <a href ="http://www.segulatechnologies.com/fr/" target="_blanc">Segula Technologies France</a> in Lorient. 
-            </p>
-            <p class="Master">
-              Prior to my PHD, I worked on the automatic inference of OCL constraints from model examples and counter-examples.
-            </p>
-            <p class="Interest"> 
-              Despite the topics I have worked on in MDE (Model-Driven Engineering), I also like developing applications in Java.
-            </p>
-          </div>
-        </div>  
-        
-        <!--FOOTER-->
-        <!-- Footer. This section contains an ad for W3Schools Spaces. You can leave it to support us. -->
-        <footer class="w3-container w3-border-top w3-center w3-margin-top-4">
-          <p>© 2023 - Elyes CHERFA</p>
-        <!-- End footer -->
-        </footer>
-
-        <!--END OF CV SECTION-->
-      </section>      
+      </div>
     </section>
-    <script>
-      // Function to toggle mobile navigation
-      function toggleNavigation() {
-        let nav = document.getElementById("mobile-nav");
-        if (nav.classList.contains('w3-show')) {
-          nav.classList.remove('w3-show');
-        } else { 
-          nav.classList.add('w3-show');
-        }
-      }
-    </script>
-    <script>
-      // Script to load feather icons
-      feather.replace()
-    </script>
-  </body>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year">2026</span> Elyes Cherfa</p>
+      <p><a href="#top"><span lang="en">Back to top</span><span lang="fr">Haut de page</span> <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a></p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
 </html>
